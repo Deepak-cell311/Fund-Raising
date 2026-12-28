@@ -12,7 +12,7 @@ const StartHerePage = () => {
     >
       <header className="mb-10">
         <h1 className="text-3xl font-bold text-gray-900">Getting Started</h1>
-        <p className="mt-2 text-gray-600">Welcome to NayePankh Foundation's fundraising platform!</p>
+        <p className="mt-2 text-gray-600">Welcome to the independent fictional fundraising portfolio demo!</p>
       </header>
 
       <div className="grid md:grid-cols-2 gap-6">

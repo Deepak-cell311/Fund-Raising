@@ -4,7 +4,6 @@ import DonationPage from './Component/DonationPage'
 import Dashboard from './Dashboard/Dashboard'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import TransactionPage from './Pages/TransactionPage';
 import Payment from './Component/Payment';
 import StartHerePage from './Pages/StartHerePage';
 import FAQ from './Pages/FaqPage';
@@ -17,6 +16,7 @@ function App() {
   return (
     <>
       <Router>
+      <p role="note" className="bg-yellow-100 text-gray-900 p-3 text-center font-semibold">Independent portfolio demo | Fictional campaign and transactions | No payment, affiliation or fundraising service</p>
       <ToastContainer 
         position="top-right"
         autoClose={3000}
@@ -32,6 +32,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/donation" element={<DonationPage />} />
+        <Route path="/payment" element={<Payment />} />
         <Route path="/start-here" element={<StartHerePage />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/learning-modules" element={<LearningModules />} />

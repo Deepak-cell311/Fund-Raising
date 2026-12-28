@@ -1,87 +1,14 @@
-// import { useEffect, useState } from "react"
-// // import { format } from 'date-fns';
-
-// const TransactionPage = () => {
-//     const [transaction, setTransaction] = useState([])
-//     const [loading, setLoading] = useState(true);
-//     const [error, setError] = useState(null);
-
-//     useEffect(() => {
-//         const fetchPayments = async () => {
-//             try {
-//                 const response = await fetch('https://fund-raising-ird4.vercel.app/api/payments');
-//                 if (!response.ok) {
-//                     throw new Error('Failed to fetch payments');
-//                 }
-//                 const data = await response.json();
-//                 setTransaction(data);
-//             } catch (err) {
-//                 setError(err.message);
-//             } finally {
-//                 setLoading(false);
-//             }
-//         };
-
-//         fetchPayments();
-//     }, [])
-
-//     const formatDate = (dateString) => {
-//         const options = { year: 'numeric', month: 'long', day: 'numeric' };
-//         return new Date(dateString).toLocaleDateString(undefined, options);
-//     };
-
-//     console.log(transaction)
-//     // if (loading) return <div>Loading...</div>;
-//     // if (error) return <div>Error: {error}</div>;
-//     return (
-//         <>
-//             <div className='w-full mt-20 h-screen'>
-//                 <div className='mx-10 bg-white shadow-2xl py-20'>
-//                     <div className="mx-20 rounded-xl">
-
-//                         <table className={`w-full text-sm rounded-lg text-left rtl:text-right text-gray-500 dark:text-gray-400 border-2 border-seperate`}>
-//                             <thead className='text-xl text-gray-900   dark:text-gray-400'>
-//                                 <tr>
-//                                     <th scope="col" className='px-6 py-3 text-black'>ID</th>
-//                                     <th scope="col" className='px-6 py-3 text-black'>Name</th>
-//                                     <th scope="col" className='px-6 py-3 text-black'>Amount</th>
-//                                     <th scope="col" className='px-6 py-3 text-black'>Date</th>
-//                                 </tr>
-//                             </thead>
-//                             <tbody>
-
-//                                 {transaction.map((transaction, index) => (
-//                                     <tr key={transaction.id} className={`odd:bg-white odd:dark:bg-gray-100 even:bg-gray-50 even:dark:bg-gray-200 border-b dark:border-gray-700`}>
-//                                         <th className='px-6 py-4 text-black font-bold'>{index + 1}</th>
-//                                         <th className='px-6 py-4 text-black font-bold'>{transaction.donorName}</th>
-//                                         <th className='px-6 py-4 text-black font-bold'>{transaction.amount}</th>
-//                                         <th className='px-6 py-4 text-black font-bold'>{formatDate(transaction.date)}</th>
-//                                     </tr>
-//                                 ))}
-
-//                             </tbody>
-//                         </table >
-//                     </div>
-//                 </div >
-//             </div>
-//         </>
-//     )
-// }
-
-// export default TransactionPage
-
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Search, Download, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Sample transaction data
 const transactions = [
-  { id: 1, name: 'Rajesh Kumar', email: 'rajesh@example.com', amount: '₹5,000', date: '2023-04-15', status: 'Completed' },
-  { id: 2, name: 'Anita Sharma', email: 'anita@example.com', amount: '₹2,500', date: '2023-04-12', status: 'Completed' },
-  { id: 3, name: 'Vikram Singh', email: 'vikram@example.com', amount: '₹10,000', date: '2023-04-08', status: 'Completed' },
-  { id: 4, name: 'Neha Patel', email: 'neha@example.com', amount: '₹1,000', date: '2023-04-05', status: 'Completed' },
-  { id: 5, name: 'Arjun Reddy', email: 'arjun@example.com', amount: '₹7,500', date: '2023-04-02', status: 'Completed' },
+  { id: 1, name: 'Example donor 1', email: 'demo1@example.invalid', amount: '₹5,000', date: '2023-04-15', status: 'Simulated' },
+  { id: 2, name: 'Example donor 2', email: 'demo2@example.invalid', amount: '₹2,500', date: '2023-04-12', status: 'Simulated' },
+  { id: 3, name: 'Example donor 3', email: 'demo3@example.invalid', amount: '₹10,000', date: '2023-04-08', status: 'Simulated' },
+  { id: 4, name: 'Example donor 4', email: 'demo4@example.invalid', amount: '₹1,000', date: '2023-04-05', status: 'Simulated' },
+  { id: 5, name: 'Example donor 5', email: 'demo5@example.invalid', amount: '₹7,500', date: '2023-04-02', status: 'Simulated' },
 ];
 
 const tableVariants = {
@@ -112,6 +39,7 @@ const TransactionPage = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
+      <p className="mb-4" role="note">Static fictional examples, not payment history. Search, filtering, export and pagination are presentation placeholders.</p>
       {/* Filters and Search */}
       <motion.div 
         className="bg-white p-4 rounded-xl shadow-sm mb-6 flex flex-col md:flex-row gap-4 justify-between items-center"
@@ -234,7 +162,7 @@ const TransactionPage = () => {
           <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
             <div>
               <p className="text-sm text-gray-700">
-                Showing <span className="font-medium">1</span> to <span className="font-medium">5</span> of <span className="font-medium">50</span> results
+                Showing <span className="font-medium">1</span> to <span className="font-medium">5</span> of <span className="font-medium">5</span> results
               </p>
             </div>
             <div>

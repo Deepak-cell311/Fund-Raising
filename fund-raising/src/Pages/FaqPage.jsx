@@ -5,23 +5,23 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 const faqs = [
   {
     question: "How do I start fundraising?",
-    answer: "Starting is easy! Simply create your profile, set up your campaign with a clear goal, and share it with your network."
+    answer: "Open an example campaign and choose a fictional amount. No profile or personal information is required."
   },
   {
     question: "What percentage of donations goes to the cause?",
-    answer: "100% of your donations go directly to supporting NayePankh Foundation's initiatives for children's welfare."
+    answer: "No funds are collected. All campaign amounts are fictional."
   },
   {
     question: "How can I withdraw the funds?",
-    answer: "Funds are automatically transferred to NayePankh Foundation and used for various children's welfare programs."
+    answer: "No funds are transferred, so there is nothing to withdraw."
   },
   {
     question: "Can I create multiple fundraising campaigns?",
-    answer: "Yes, you can create multiple campaigns for different causes or events within NayePankh Foundation's mission."
+    answer: "The demo includes preset fictional campaigns, not actual fundraising accounts."
   },
   {
     question: "How do I share my campaign?",
-    answer: "You can share your campaign through various social media platforms, WhatsApp, or by copying and sharing your unique campaign link."
+    answer: "You may copy the portfolio demo link, but do not solicit donations using it."
   }
 ];
 
@@ -37,7 +37,7 @@ const FAQ = () => {
     >
       <header className="text-center mb-10">
         <h1 className="text-3xl font-bold text-gray-900" style={{scrollbarWidth: "none"}}>Frequently Asked Questions</h1>
-        <p className="mt-2 text-gray-600">Find answers to common questions about fundraising with NayePankh Foundation</p>
+        <p className="mt-2 text-gray-600">Find answers to common questions about the independent fictional fundraising demo</p>
       </header>
 
       <div className="space-y-4" style={{scrollbarWidth: "none"}}>
