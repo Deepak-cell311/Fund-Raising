@@ -1,102 +1,47 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquare, Star } from 'lucide-react';
 
-const Feedback = () => {
+const options = ['Navigation', 'Campaign preview', 'Pledge simulation', 'Help pages'];
+
+export default function Feedback() {
   const [rating, setRating] = useState(0);
-  const [hoveredRating, setHoveredRating] = useState(0);
+  const [selected, setSelected] = useState([]);
+  const [preview, setPreview] = useState(null);
+
+  function toggle(item) {
+    setSelected(current => current.includes(item)
+      ? current.filter(value => value !== item) : [...current, item]);
+    setPreview(null);
+  }
+
+  function showPreview(event) {
+    event.preventDefault();
+    if (rating >= 1 && rating <= 5) setPreview({rating, selected: [...selected]});
+  }
 
   return (
-    <motion.div
-      className="max-w-3xl mx-auto p-6"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <header className="mb-10">
-        <div className="flex items-center">
-          <MessageSquare className="w-8 h-8 text-orange-500 mr-3" />
-          <h1 className="text-3xl font-bold text-gray-900">Feedback</h1>
-        </div>
-        <p className="mt-2 text-gray-600">Help us improve your fundraising experience</p>
+    <motion.main className="max-w-3xl mx-auto p-6" initial={{opacity: 0}} animate={{opacity: 1}}>
+      <header className="mb-6">
+        <div className="flex items-center"><MessageSquare className="w-8 h-8 text-orange-500 mr-3" aria-hidden="true" /><h1 className="text-3xl font-bold text-gray-900">Feedback preview</h1></div>
+        <p className="mt-2 text-gray-600">Try a fictional feedback form. No personal details, messages or ratings are sent or stored.</p>
       </header>
-
-      <motion.div
-        className="bg-white rounded-xl shadow-sm p-6"
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2 }}
-      >
-        <form className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              How would you rate your experience?
-            </label>
-            <div className="flex gap-2">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <motion.button
-                  key={star}
-                  type="button"
-                  className="focus:outline-none"
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.9 }}
-                  onHoverStart={() => setHoveredRating(star)}
-                  onHoverEnd={() => setHoveredRating(0)}
-                  onClick={() => setRating(star)}
-                >
-                  <Star
-                    className={`w-8 h-8 ${
-                      star <= (hoveredRating || rating)
-                        ? 'text-yellow-400 fill-current'
-                        : 'text-gray-300'
-                    }`}
-                  />
-                </motion.button>
-              ))}
-            </div>
+      <form className="space-y-6 bg-white rounded-xl shadow-sm p-6" onSubmit={showPreview}>
+        <fieldset>
+          <legend className="font-medium mb-2">Rate the demo</legend>
+          <div className="flex gap-2">
+            {[1, 2, 3, 4, 5].map(star => <button key={star} type="button" aria-label={star + ' stars'} aria-pressed={rating === star} onClick={() => {setRating(star); setPreview(null);}} className="rounded p-1 focus-visible:outline focus-visible:outline-2">
+              <Star aria-hidden="true" className={`w-8 h-8 ${star <= rating ? 'text-yellow-500 fill-current' : 'text-gray-400'}`} />
+            </button>)}
           </div>
-
-          <div>
-            <label htmlFor="feedback" className="block text-sm font-medium text-gray-700 mb-2">
-              Your Feedback
-            </label>
-            <textarea
-              id="feedback"
-              rows={4}
-              className="w-full border-gray-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500"
-              placeholder="Share your thoughts and suggestions..."
-            />
-          </div>
-
-          <div>
-            <label htmlFor="improvements" className="block text-sm font-medium text-gray-700 mb-2">
-              What can we improve?
-            </label>
-            <div className="space-y-2">
-              {['User Interface', 'Campaign Creation', 'Donation Process', 'Support'].map((item) => (
-                <label key={item} className="flex items-center">
-                  <input
-                    type="checkbox"
-                    className="rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-                  />
-                  <span className="ml-2 text-gray-700">{item}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <motion.button
-            type="submit"
-            className="w-full bg-orange-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-orange-600"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            Submit Feedback
-          </motion.button>
-        </form>
-      </motion.div>
-    </motion.div>
+        </fieldset>
+        <fieldset>
+          <legend className="font-medium mb-2">Areas to improve (optional)</legend>
+          <div className="space-y-2">{options.map(item => <label key={item} className="flex items-center gap-2"><input type="checkbox" checked={selected.includes(item)} onChange={() => toggle(item)} />{item}</label>)}</div>
+        </fieldset>
+        <button type="submit" disabled={!rating} className="w-full bg-orange-600 text-white py-2 px-4 rounded-lg disabled:opacity-50">Preview feedback</button>
+        {preview && <div role="status" className="bg-gray-100 rounded p-4"><p>Example rating: {preview.rating}/5</p><p>Areas: {preview.selected.join(', ') || 'None selected'}</p><p>Preview only. Nothing was sent or saved.</p></div>}
+      </form>
+    </motion.main>
   );
-};
-
-export default Feedback;
+}

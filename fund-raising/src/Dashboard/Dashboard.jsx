@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import TransactionPage from '../Pages/TransactionPage';
+import children from './assets/children.jpg';
 
 import ProgressCircle from '../Component/ProgressCircle';
 import StartHerePage from '../Pages/StartHerePage';
@@ -53,7 +54,7 @@ const GeneralDashboard = () => {
     const [isDashboardOpen, setDashboardOpen] = useState(false);
     const navigate = useNavigate();
 
-    const donationLink = "https://your-donation-link.com";
+    const donationLink = new URL("/donation", window.location.origin).href;
 
     const copyDonationLink = () => {
         navigator.clipboard.writeText(donationLink)
@@ -68,9 +69,7 @@ const GeneralDashboard = () => {
     };
 
     const shareOnWhatsApp = () => {
-        const message = `Hi, I am raising funds for NayePankh Foundation. Please support me by donating through this link ${donationLink} and make a difference!`;
-        const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank');
+        toast.info('External sharing is disabled for this fictional demo.');
     };
 
     const handleTabClick = (tab) => {
@@ -93,6 +92,8 @@ const GeneralDashboard = () => {
             <div className="md:hidden flex items-center justify-between p-4 bg-white shadow-sm">
                 <div className="flex items-center">
                     <motion.button
+                        aria-label="Toggle dashboard menu"
+                        aria-expanded={isDashboardOpen}
                         onClick={() => setDashboardOpen(!isDashboardOpen)}
                         whileTap={{ scale: 0.9 }}
                         className="mr-3"
@@ -104,7 +105,7 @@ const GeneralDashboard = () => {
                         )}
                     </motion.button>
                     <h1 className="text-xl font-semibold">
-                        <span className="text-orange-500">NayePankh</span> Foundation
+                        <span className="text-orange-500">Fundraising</span> Demo
                     </h1>
                 </div>
             </div>
@@ -126,6 +127,7 @@ const GeneralDashboard = () => {
                             </div>
                             <button
                                 className="md:hidden"
+                                aria-label="Close dashboard menu"
                                 onClick={() => setDashboardOpen(false)}
                             >
                                 <X size={24} className="text-gray-500" />
@@ -175,7 +177,7 @@ const GeneralDashboard = () => {
                                     <User size={20} className="text-orange-500" />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-gray-800">Prashant Shukla</p>
+                                    <p className="text-sm font-semibold text-gray-800">Demo visitor</p>
                                     <p className="text-xs text-gray-500">Fundraiser</p>
                                 </div>
                             </div>
@@ -196,6 +198,7 @@ const GeneralDashboard = () => {
                             copyDonationLink={copyDonationLink}
                             shareOnWhatsApp={shareOnWhatsApp}
                             donationLink={donationLink}
+                            handleTabClick={handleTabClick}
                         />
                     )}
                     {activeTab === "transaction" && (
@@ -208,7 +211,7 @@ const GeneralDashboard = () => {
                             transition={{ duration: 0.3 }}
                         >
                             <header className="flex justify-between items-center p-4 md:p-6 border-b border-gray-200 bg-white">
-                                <h1 className="text-xl font-semibold text-gray-800">Transaction History</h1>
+                                <h1 className="text-xl font-semibold text-gray-800">Fictional Transaction Examples</h1>
                                 <div className="flex items-center text-sm text-gray-500">
                                     <Home size={16} className="text-orange-500 mr-2" />
                                     <span>General / Transaction</span>
@@ -284,7 +287,8 @@ const GeneralDashboard = () => {
     );
 };
 
-const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) => {
+const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink, handleTabClick }) => {
+    const navigate = useNavigate();
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -311,8 +315,8 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                 >
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-orange-900/70 z-10"></div>
                     <img
-                        src="https://images.pexels.com/photos/1250452/pexels-photo-1250452.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-                        alt="happy children"
+                        src={children}
+                        alt="Illustrative education campaign"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute top-0 left-0 w-full h-full z-20 flex flex-col justify-center p-0 md:p-10" >
@@ -323,7 +327,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                             transition={{ delay: 0.2, duration: 0.5 }}
                             style={{scrollbarWidth: "none"}}
                         >
-                            Prashant Shukla
+                            Demo visitor
                         </motion.h1>
                         <motion.p
                             className="text-base md:text-lg text-white/90 max-w-lg"
@@ -331,7 +335,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ delay: 0.3, duration: 0.5 }}
                         >
-                            Initial push is the toughest! Go through the learning modules, or reach out to our fundraising manager to level up.
+                            Explore a fictional campaign, follow the learning modules, and try a pledge simulation. No real fundraising or payment takes place.
                         </motion.p>
                     </div>
                 </motion.div>
@@ -412,12 +416,12 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                         transition={{ delay: 0.3, duration: 0.5 }}
                         whileHover={{ y: -5, transition: { duration: 0.2 } }}
                     >
-                        <h2 className="text-lg font-semibold text-gray-800 mb-6">Share Your Campaign</h2>
+                        <h2 className="text-lg font-semibold text-gray-800 mb-6">Example Campaign Link</h2>
 
                         <div className="space-y-4">
                             <div className="p-4 rounded-lg border border-gray-200">
                                 <div className="flex justify-between items-center mb-2">
-                                    <p className="text-sm font-medium text-gray-700">Your Donation Link</p>
+                                    <p className="text-sm font-medium text-gray-700">Portfolio Demo Link</p>
                                     <motion.button
                                         onClick={copyDonationLink}
                                         className="text-orange-500 hover:text-orange-600"
@@ -433,7 +437,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                             </div>
 
                             <div>
-                                <p className="text-sm font-medium text-gray-700 mb-3">Share on Social Media</p>
+                                <p className="text-sm font-medium text-gray-700 mb-3">External sharing (not enabled)</p>
                                 <div className="flex flex-wrap gap-3">
                                     <motion.button
                                         onClick={shareOnWhatsApp}
@@ -472,7 +476,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
                                     whileHover={{ scale: 1.02, boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)" }}
                                     whileTap={{ scale: 0.98 }}
                                 >
-                                    Create New Donation
+                                    Simulate a pledge
                                 </motion.button>
                             </div>
                         </div>
@@ -490,9 +494,9 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink }) =
 
                     <div className="space-y-4">
                         {[
-                            { name: 'Rajesh Kumar', amount: '₹5,000', time: '2 days ago' },
-                            { name: 'Anita Sharma', amount: '₹2,500', time: '4 days ago' },
-                            { name: 'Vikram Singh', amount: '₹10,000', time: '1 week ago' },
+                            { name: 'Example donor 1', amount: '₹5,000', time: '2 days ago' },
+                            { name: 'Example donor 2', amount: '₹2,500', time: '4 days ago' },
+                            { name: 'Example donor 3', amount: '₹10,000', time: '1 week ago' },
                         ].map((donation, index) => (
                             <motion.div
                                 key={index}
