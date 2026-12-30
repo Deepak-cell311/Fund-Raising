@@ -2,7 +2,7 @@ import './App.css'
 import 'react-toastify/dist/ReactToastify.css';
 import DonationPage from './Component/DonationPage'
 import Dashboard from './Dashboard/Dashboard'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import Payment from './Component/Payment';
 import StartHerePage from './Pages/StartHerePage';
@@ -38,7 +38,9 @@ function App() {
         <Route path="/learning-modules" element={<LearningModules />} />
         <Route path="/rewards" element={<Rewards />} />
         <Route path="/feedback" element={<Feedback />} />
+        <Route path="*" element={<main className="p-6 max-w-xl mx-auto"><h1 className="text-2xl font-bold">Page not found</h1><p className="my-4">This demo does not have that page.</p><Link to="/" className="underline">Return to dashboard</Link></main>} />
       </Routes>
+      <footer className="p-4 text-center"><Link to="/" className="underline">Demo dashboard</Link></footer>
     </Router>
     </>
   )

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import TransactionPage from '../Pages/TransactionPage';
+import children from './assets/children.jpg';
 
 import ProgressCircle from '../Component/ProgressCircle';
 import StartHerePage from '../Pages/StartHerePage';
@@ -91,6 +92,8 @@ const GeneralDashboard = () => {
             <div className="md:hidden flex items-center justify-between p-4 bg-white shadow-sm">
                 <div className="flex items-center">
                     <motion.button
+                        aria-label="Toggle dashboard menu"
+                        aria-expanded={isDashboardOpen}
                         onClick={() => setDashboardOpen(!isDashboardOpen)}
                         whileTap={{ scale: 0.9 }}
                         className="mr-3"
@@ -124,6 +127,7 @@ const GeneralDashboard = () => {
                             </div>
                             <button
                                 className="md:hidden"
+                                aria-label="Close dashboard menu"
                                 onClick={() => setDashboardOpen(false)}
                             >
                                 <X size={24} className="text-gray-500" />
@@ -173,7 +177,7 @@ const GeneralDashboard = () => {
                                     <User size={20} className="text-orange-500" />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-gray-800">Prashant Shukla</p>
+                                    <p className="text-sm font-semibold text-gray-800">Demo visitor</p>
                                     <p className="text-xs text-gray-500">Fundraiser</p>
                                 </div>
                             </div>
@@ -311,8 +315,8 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink, han
                 >
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-orange-900/70 z-10"></div>
                     <img
-                        src="https://images.pexels.com/photos/1250452/pexels-photo-1250452.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-                        alt="happy children"
+                        src={children}
+                        alt="Illustrative education campaign"
                         className="w-full h-full object-cover"
                     />
                     <div className="absolute top-0 left-0 w-full h-full z-20 flex flex-col justify-center p-0 md:p-10" >
@@ -323,7 +327,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink, han
                             transition={{ delay: 0.2, duration: 0.5 }}
                             style={{scrollbarWidth: "none"}}
                         >
-                            Prashant Shukla
+                            Demo visitor
                         </motion.h1>
                         <motion.p
                             className="text-base md:text-lg text-white/90 max-w-lg"
@@ -331,7 +335,7 @@ const DashboardContent = ({ copyDonationLink, shareOnWhatsApp, donationLink, han
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ delay: 0.3, duration: 0.5 }}
                         >
-                            Initial push is the toughest! Go through the learning modules, or reach out to our fundraising manager to level up.
+                            Explore a fictional campaign, follow the learning modules, and try a pledge simulation. No real fundraising or payment takes place.
                         </motion.p>
                     </div>
                 </motion.div>

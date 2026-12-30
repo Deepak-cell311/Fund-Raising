@@ -29,10 +29,10 @@ const StartHerePage = () => {
           </div>
           <ul className="space-y-4">
             {[
-              "Set up your fundraiser profile",
-              "Create your first campaign",
-              "Share with friends and family",
-              "Track your progress"
+              "Open an example campaign",
+              "Choose a preset fictional amount",
+              "Confirm a simulation (no payment)",
+              "Review the fictional result"
             ].map((step, index) => (
               <motion.li
                 key={index}
@@ -56,9 +56,9 @@ const StartHerePage = () => {
           <h2 className="text-xl font-semibold mb-4">Resources</h2>
           <div className="space-y-4">
             {[
-              { title: "Fundraising Tips", description: "Learn effective strategies for successful fundraising" },
-              { title: "Social Media Guide", description: "Maximize your reach on social platforms" },
-              { title: "Success Stories", description: "Get inspired by other fundraisers" }
+              { title: "Fundraising Tips", description: "Read the example campaign and simulation explanation" },
+              { title: "Demo sharing", description: "Share only as a portfolio example; do not solicit funds" },
+              { title: "Sample dashboard", description: "Explore clearly labeled fictional progress and transactions" }
             ].map((resource, index) => (
               <motion.div
                 key={index}
